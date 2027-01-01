@@ -123,7 +123,7 @@ jobs:
             throw "Inno Setup compiler (ISCC.exe) was not found."
           }
 
-          $version = "1.0.0"
+          $version = "1.0.1"
           if ($env:GITHUB_REF_TYPE -eq "tag") {
             $version = $env:GITHUB_REF_NAME.TrimStart("v")
           }
