@@ -49,6 +49,18 @@ cmake --install .
 
 Build result will be located in `tails-adventure/build/output` directory.
 
+### Windows installer
+
+The GitHub Actions **Build** workflow packages the Windows x64 build as
+`Tails-Adventure-Windows-Setup.exe` for Windows 10 and Windows 11. The installer
+uses the original `res/icon.ico`, creates a Start Menu shortcut, and offers an
+optional desktop shortcut. It installs per-user under Local AppData so the game
+can write its save/config file without requiring administrator permissions.
+
+For branch builds, download the `Tails-Adventure-Windows-Installer` artifact from
+the workflow run. When a version tag such as `v1.0.0` is pushed, the same installer
+is attached automatically to that GitHub Release.
+
 ## Building for Android
 
 The Android project is located in `android` directory. However, some of the necessary files that are not part of Tails Adventure Remake are missing and need to be copied from SDL sources.
