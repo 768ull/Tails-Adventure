@@ -6,6 +6,10 @@
 
 namespace TA::touchscreen {
     void handleEvent(SDL_TouchFingerEvent event);
+    void handleMouseMotion(float x, float y);
+    void handleMouseButton(bool down, float x, float y);
+    void setMouseActive(bool active);
+    bool isMouseActive();
     void update();
     bool isScrolling();
     TA_Point getScrollVector();
