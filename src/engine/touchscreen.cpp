@@ -13,7 +13,7 @@ namespace TA::touchscreen {
 
     TA_Point scrollVector;
     int scrollId = -1;
-    constexpr int mouseFingerId = -1;
+    constexpr int mouseFingerId = -2;
     bool mouseModeActive = false;
 }
 
