@@ -105,15 +105,27 @@ jobs:
       - name: Create Windows 10/11 installer
         shell: powershell
         run: |
-          choco install innosetup --yes --no-progress
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $isccCommand = Get-Command ISCC.exe -CommandType Application -ErrorAction SilentlyContinue
+          if (-not $isccCommand) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $isccCommand = Get-Command ISCC.exe -CommandType Application -ErrorAction SilentlyContinue
+          }
+
+          if ($isccCommand) {
+            $iscc = $isccCommand.Source
+          } else {
+            $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup compiler (ISCC.exe) was not found."
+          }
 
           $version = "1.0.0"
           if ($env:GITHUB_REF_TYPE -eq "tag") {
             $version = $env:GITHUB_REF_NAME.TrimStart("v")
           }
 
-          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
           & $iscc "/DAppVersion=$version" "packaging\windows\Tails-Adventure.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
