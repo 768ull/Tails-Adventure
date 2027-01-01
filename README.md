@@ -17,7 +17,7 @@ This project aims to bring Tails Adventure experience to modern platforms, pushi
 - **Balance changes:** rebalanced gameplay, enemies and bosses, to make the game more challenging
 - **QoL improvements:** responsive controls, pause menu, item hotswap, tired flying
 - **Display support:** runs in any resolution and refresh rate, displays subpixels, allows adjusting internal resolution to "zoom out the camera"
-- **Input support:** keyboard, gamepad and touchscreen input, rumble and analog stick support, customizable mappings
+- **Input support:** keyboard, gamepad, desktop mouse and touchscreen input, rumble and analog stick support, customizable keyboard/gamepad mappings
 - **Save system:** automatic saving, convenient data select menu in Sonic 3 style
 - **Mod support:** simple mod system to embed custom assets, easily modifiable formats like TMX and TOML
 
@@ -35,21 +35,21 @@ The game is fully playable and can be completed 100%. However, a few non-essenti
 
 ## Get it
 
-Binary releases for Windows, Android and Linux (amd64) are available at [Releases](https://github.com/mechakotik/tails-adventure/releases). If your platform is not supported or binary release is not working properly, you may build Tails Adventure Remake from source (see [BUILDING](docs/BUILDING.md)).
+Binary releases for Windows, Android and Linux (amd64) are available at [Releases](https://github.com/mechakotik/tails-adventure/releases). If your platform is not supported or binary release is not working properly, you may build Tails Adventure Remake from source (see [BUILDING](docs/BUILDING.md)). The Windows workflow also creates a Windows 10/11 x64 installer (`Tails-Adventure-Windows-Setup.exe`) using the original project icon. It is uploaded as a GitHub Actions artifact for regular builds and attached to releases created from version tags.
 
 ## Default controls
 
 Controls can be remapped with Options -> Controls -> Map keyboard / Map gamepad.
 
-| Action | Keyboard | Gamepad |
-| ------ | -------- | ------- |
-| Move | Arrow keys | Left stick or D-Pad |
-| Jump (A) | Z | A |
-| Use item (B) | C | B |
-| Previous item | A | LB |
-| Next item | D | RB |
-| Start | Enter | Start |
-| Toggle fullscreen | Right Alt + Enter | - |
+| Action | Keyboard | Gamepad | Mouse |
+| ------ | -------- | ------- | ----- |
+| Move | Arrow keys | Left stick or D-Pad | Drag the virtual stick (bottom left) |
+| Jump (A) | Z | A | Click virtual A (bottom right) |
+| Use item (B) | C | B | Click virtual B (bottom right) |
+| Previous item | A | LB | - |
+| Next item | D | RB | - |
+| Start | Enter | Start | Click title/menu items |
+| Toggle fullscreen | Right Alt + Enter | - | - |
 
 ## Modding
 
