@@ -106,6 +106,24 @@ bool TA_Game::process() {
         if(event.type == SDL_EVENT_FINGER_DOWN || event.type == SDL_EVENT_FINGER_MOTION ||
             event.type == SDL_EVENT_FINGER_UP) {
             TA::touchscreen::handleEvent(event.tfinger);
+        } else if(event.type == SDL_EVENT_MOUSE_MOTION) {
+            TA::touchscreen::handleMouseMotion(
+                event.motion.x / static_cast<float>(windowWidth),
+                event.motion.y / static_cast<float>(windowHeight));
+            SDL_ShowCursor();
+        } else if(event.type == SDL_EVENT_MOUSE_BUTTON_DOWN || event.type == SDL_EVENT_MOUSE_BUTTON_UP) {
+            if(event.button.button == SDL_BUTTON_LEFT) {
+                TA::touchscreen::handleMouseButton(event.type == SDL_EVENT_MOUSE_BUTTON_DOWN,
+                    event.button.x / static_cast<float>(windowWidth),
+                    event.button.y / static_cast<float>(windowHeight));
+                SDL_ShowCursor();
+            }
+        } else if(event.type == SDL_EVENT_KEY_DOWN) {
+            TA::touchscreen::setMouseActive(false);
+            SDL_HideCursor();
+        } else if(event.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN || event.type == SDL_EVENT_GAMEPAD_AXIS_MOTION) {
+            TA::touchscreen::setMouseActive(false);
+            SDL_HideCursor();
         } else if(event.type == SDL_EVENT_GAMEPAD_ADDED || event.type == SDL_EVENT_GAMEPAD_REMOVED) {
             TA::gamepad::handleEvent(event.gdevice);
         }
