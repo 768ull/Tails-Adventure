@@ -1,6 +1,7 @@
 #include "touchscreen.h"
 #include <map>
 #include <set>
+#include "keyboard.h"
 #include "tools.h"
 
 namespace TA::touchscreen {
@@ -71,6 +72,8 @@ void TA::touchscreen::update() {
 }
 
 void TA::touchscreen::handleEvent(SDL_TouchFingerEvent event) {
+    mouseModeActive = false;
+    TA::keyboard::resetOncePressed();
     if(event.type == SDL_EVENT_FINGER_DOWN || event.type == SDL_EVENT_FINGER_MOTION) {
         if(event.type == SDL_EVENT_FINGER_DOWN) {
             justPressedFingers.insert(event.fingerID);

@@ -7,6 +7,7 @@ namespace TA {
         std::array<SDL_Scancode, TA_BUTTON_MAX> mapping;
         std::array<SDL_Scancode, TA_DIRECTION_MAX> directionMapping;
         std::array<bool, SDL_SCANCODE_COUNT> pressed, justPressed;
+        bool isOncePressed = false;
 
         std::array<bool, SDL_SCANCODE_COUNT> getKeyboardState();
         void updateMapping();
@@ -21,6 +22,7 @@ void TA::keyboard::update() {
         if(keyboardState[button]) {
             justPressed[button] = !pressed[button];
             pressed[button] = true;
+            isOncePressed = true;
         } else {
             pressed[button] = justPressed[button] = false;
         }
@@ -65,6 +67,14 @@ bool TA::keyboard::isScancodePressed(SDL_Scancode scancode) {
 
 bool TA::keyboard::isScancodeJustPressed(SDL_Scancode scancode) {
     return justPressed[scancode];
+}
+
+bool TA::keyboard::oncePressed() {
+    return isOncePressed;
+}
+
+void TA::keyboard::resetOncePressed() {
+    isOncePressed = false;
 }
 
 TA_Point TA::keyboard::getDirectionVector() {

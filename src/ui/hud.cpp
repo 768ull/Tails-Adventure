@@ -156,7 +156,7 @@ void TA_Hud::updateCurrentItem() {
 void TA_Hud::draw() {
     drawCurrentItem();
     drawRingsCounter();
-    if(links.controller->isTouchscreen()) {
+    if(links.controller->showTouchControls()) {
         drawTouchControls();
     }
     drawFlightBar();

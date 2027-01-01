@@ -83,6 +83,7 @@ public:
     bool isJustPressed(TA_FunctionButton button);
     bool isJustChangedDirection() { return justChanged; }
     bool isTouchscreen();
+    bool showTouchControls();
 };
 
 #endif // TA_CONTROLLER_H

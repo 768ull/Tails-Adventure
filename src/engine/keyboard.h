@@ -14,6 +14,8 @@ namespace TA {
         bool isJustPressed(TA_FunctionButton button);
         bool isScancodePressed(SDL_Scancode scancode);
         bool isScancodeJustPressed(SDL_Scancode scancode);
+        bool oncePressed();
+        void resetOncePressed();
         TA_Point getDirectionVector();
     }
 }

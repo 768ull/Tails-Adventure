@@ -18,7 +18,7 @@ void TA_Controller::update() {
 }
 
 void TA_Controller::draw() {
-    if(isTouchscreen()) {
+    if(showTouchControls()) {
         onscreen.draw();
     }
 }
@@ -60,8 +60,17 @@ bool TA_Controller::isJustPressed(TA_FunctionButton button) {
 
 bool TA_Controller::isTouchscreen() {
 #ifdef __ANDROID__
-    return !(TA::gamepad::connected() && TA::gamepad::oncePressed());
+    return !(TA::gamepad::connected() && TA::gamepad::oncePressed()) && !TA::keyboard::oncePressed() &&
+        !TA::touchscreen::isMouseActive();
 #else
     return TA::touchscreen::isMouseActive();
+#endif
+}
+
+bool TA_Controller::showTouchControls() {
+#ifdef _WIN32
+    return false;
+#else
+    return isTouchscreen();
 #endif
 }

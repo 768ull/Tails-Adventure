@@ -69,3 +69,15 @@ If you have a Unix-like environment, you may use `setup.sh` shell script in `and
 
 After copying the necessary files, you may just open `android` directory as a project in Android Studio and build using it.
 
+Google's Android security bulletins identify Googlebook OS as an Android-based platform ([December 2026 bulletin](https://source.android.com/docs/security/bulletin/googlebook/2026/2026-12-01)). This project provides a dedicated Android APK flavor for Googlebook OS, with native `arm64-v8a` and `x86_64` libraries, optional touchscreen support, and desktop-style mouse/keyboard controls. The APK is not an OS image or installer.
+
+To build it from a Unix-like shell, install the Android SDK/NDK and Java 17, then run:
+
+```sh
+cd android
+sh ./setup.sh
+./gradlew assembleGooglebookRelease
+```
+
+The APK is generated at `android/app/build/outputs/apk/googlebook/release/app-googlebook-release.apk`.
+

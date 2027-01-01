@@ -18,6 +18,14 @@ android {
             }
         }
     }
+    flavorDimensions "platform"
+    productFlavors {
+        googlebook {
+            dimension "platform"
+            applicationIdSuffix ".googlebook"
+            versionNameSuffix "-googlebook"
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
