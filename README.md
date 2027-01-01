@@ -51,6 +51,8 @@ Controls can be remapped with Options -> Controls -> Map keyboard / Map gamepad.
 | Start | Enter | Start | Click title/menu items |
 | Toggle fullscreen | Right Alt + Enter | - | - |
 
+On desktop, the mouse controls appear when the pointer is moved. The mouse and keyboard/gamepad can be switched freely.
+
 ## Modding
 
 Tails Adventure Remake has mod support, which allows you to replace any file in `assets` directory with a custom one. See [MODDING](docs/MODDING.md) for modding guide and info on how game's asset formats work.
