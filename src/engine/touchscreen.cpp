@@ -13,6 +13,57 @@ namespace TA::touchscreen {
 
     TA_Point scrollVector;
     int scrollId = -1;
+    constexpr int mouseFingerId = -1;
+    bool mouseModeActive = false;
+}
+
+void TA::touchscreen::handleMouseMotion(float x, float y) {
+    mouseModeActive = true;
+    if(!currentFingers.contains(mouseFingerId)) {
+        return;
+    }
+
+    TA_Point position{x * TA::screenWidth, y * TA::screenHeight};
+    TA_Point previousPosition = currentFingers[mouseFingerId].position;
+    if(scrollId == -1 &&
+        previousPosition.getDistance(currentFingers[mouseFingerId].startPosition) > 8) {
+        scrollId = mouseFingerId;
+    } else if(scrollId == mouseFingerId) {
+        scrollVector = previousPosition - position;
+    }
+    currentFingers[mouseFingerId].position = position;
+}
+
+void TA::touchscreen::handleMouseButton(bool down, float x, float y) {
+    mouseModeActive = true;
+    TA_Point position{x * TA::screenWidth, y * TA::screenHeight};
+
+    if(down) {
+        currentFingers[mouseFingerId].position = position;
+        currentFingers[mouseFingerId].startPosition = position;
+        justPressedFingers.insert(mouseFingerId);
+    } else {
+        if(scrollId == mouseFingerId) {
+            scrollId = -1;
+        }
+        currentFingers.erase(mouseFingerId);
+        justPressedFingers.erase(mouseFingerId);
+    }
+}
+
+void TA::touchscreen::setMouseActive(bool active) {
+    mouseModeActive = active;
+    if(!active) {
+        if(scrollId == mouseFingerId) {
+            scrollId = -1;
+        }
+        currentFingers.erase(mouseFingerId);
+        justPressedFingers.erase(mouseFingerId);
+    }
+}
+
+bool TA::touchscreen::isMouseActive() {
+    return mouseModeActive;
 }
 
 void TA::touchscreen::update() {
