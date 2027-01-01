@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.22)
 project(tails-adventure)
 
 option(TA_STATIC "Statically link libgcc and libstdc++" OFF)
+option(TA_HIDE_ONSCREEN_CONTROLS "Hide touch controls on desktop-oriented builds" OFF)
 option(TA_UNIX_INSTALL "Install on Unix filesystem" OFF)
 option(TA_LTO "Enable link time optimization" ON)
 option(TA_SANITIZE "Build with sanitizers" OFF)
@@ -130,6 +131,10 @@ if(ANDROID)
     add_library(tails-adventure SHARED ${TA_SOURCES})
 else()
     add_executable(tails-adventure ${TA_SOURCES} ${WIN32_RESOURCES})
+endif()
+
+if(TA_HIDE_ONSCREEN_CONTROLS)
+    target_compile_definitions(tails-adventure PRIVATE TA_HIDE_ONSCREEN_CONTROLS=1)
 endif()
 
 target_compile_options(tails-adventure PRIVATE -ffast-math)

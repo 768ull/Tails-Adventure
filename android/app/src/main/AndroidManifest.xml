@@ -80,6 +80,7 @@
 
         <activity android:name="TailsAdventure"
             android:label="@string/app_name"
+            android:resizeableActivity="true"
             android:alwaysRetainTaskState="true"
             android:launchMode="singleInstance"
             android:screenOrientation="landscape"

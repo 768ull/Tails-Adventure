@@ -35,11 +35,11 @@ The game is fully playable and can be completed 100%. However, a few non-essenti
 
 ## Get it
 
-Binary releases for Windows, Android and Linux (amd64) are available at [Releases](https://github.com/mechakotik/tails-adventure/releases). If your platform is not supported or binary release is not working properly, you may build Tails Adventure Remake from source (see [BUILDING](docs/BUILDING.md)). The Windows workflow also creates a Windows 10/11 x64 installer (`Tails-Adventure-Windows-Setup.exe`) using the original project icon. It is uploaded as a GitHub Actions artifact for regular builds and attached to releases created from version tags.
+This fork builds a Windows 10/11 x64 installer (`Tails-Adventure-Windows-Setup.exe`) with the original project icon, plus a dedicated Googlebook OS APK for Android-based Googlebook devices. The Googlebook APK targets ARM64 and x86-64 and is compiled with desktop input mode, so the mobile touch overlay is not drawn. Both builds are uploaded as GitHub Actions artifacts; version-tag builds attach the Windows installer and Googlebook APK to the GitHub Release. See [BUILDING](docs/BUILDING.md) for local build instructions.
 
 ## Default controls
 
-Controls can be remapped with Options -> Controls -> Map keyboard / Map gamepad.
+Controls can be remapped with Options -> Controls -> Map keyboard / Map gamepad. The Windows build and the dedicated Googlebook OS APK do not draw the mobile on-screen control overlay; keyboard and gamepad input remain available.
 
 | Action | Keyboard | Gamepad | Mouse |
 | ------ | -------- | ------- | ----- |

@@ -59,7 +59,10 @@ bool TA_Controller::isJustPressed(TA_FunctionButton button) {
 }
 
 bool TA_Controller::isTouchscreen() {
-#ifdef __ANDROID__
+#if defined(_WIN32) || defined(TA_HIDE_ONSCREEN_CONTROLS)
+    // Desktop builds use their physical input devices; never draw mobile touch controls.
+    return false;
+#elif defined(__ANDROID__)
     return !(TA::gamepad::connected() && TA::gamepad::oncePressed());
 #else
     return TA::touchscreen::isMouseActive();

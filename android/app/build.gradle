@@ -9,12 +9,31 @@ android {
     defaultConfig {
         minSdkVersion 21
         targetSdkVersion 36
-        versionCode 15
+        versionCode 16
         versionName "0.3.2-1"
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_PLATFORM=android-19", "-DANDROID_STL=c++_static"
                 abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            }
+        }
+    }
+    flavorDimensions += "inputMode"
+    productFlavors {
+        standard {
+            dimension "inputMode"
+        }
+        googlebook {
+            dimension "inputMode"
+            applicationIdSuffix ".googlebook"
+            versionNameSuffix "-googlebook"
+            ndk {
+                abiFilters "arm64-v8a", "x86_64"
+            }
+            externalNativeBuild {
+                cmake {
+                    arguments "-DTA_HIDE_ONSCREEN_CONTROLS=ON"
+                }
             }
         }
     }

@@ -69,3 +69,17 @@ If you have a Unix-like environment, you may use `setup.sh` shell script in `and
 
 After copying the necessary files, you may just open `android` directory as a project in Android Studio and build using it.
 
+### Googlebook OS
+
+Googlebook OS supports Android-native applications. This project provides a dedicated `googlebook` Android product flavor that keeps the game native, targets ARM64 and x86-64 devices, enables resizable activity windows, and compiles out the on-screen touch overlay for desktop-style input.
+
+To build the Googlebook APK from the repository root:
+
+```sh
+cd android
+sh setup.sh
+./gradlew :app:assembleGooglebookRelease
+```
+
+The APK is generated at `android/app/build/outputs/apk/googlebook/release/app-googlebook-release.apk` as `com.mechakotik.tailsadventure.googlebook`. The regular Android `standard` flavor retains the touchscreen controls.
+
