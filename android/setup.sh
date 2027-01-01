@@ -7,7 +7,7 @@ SDL_LAYER_PATH=app/src/main/java/org/libsdl/app
 # Generate SDL Android glue and Gradle wrapper from the pinned SDL submodule.
 rm -rf "$SDL_LAYER_PATH"
 mkdir -p "$SDL_LAYER_PATH"
-cp -R "$TEMPLATE_PATH/$SDL_LAYER_PATH" "$SDL_LAYER_PATH/.."
+cp -R "$TEMPLATE_PATH/$SDL_LAYER_PATH/." "$SDL_LAYER_PATH/"
 
 rm -rf gradle
 rm -f gradlew gradlew.bat
