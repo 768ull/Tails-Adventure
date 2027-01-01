@@ -2,17 +2,12 @@
 #include <cmath>
 
 void TA_Controller::load() {
-#ifdef __ANDROID__
     onscreen.load();
-#endif
-
     update();
 }
 
 void TA_Controller::update() {
-#ifdef __ANDROID__
     onscreen.update();
-#endif
 
     if(getDirection() != currentDirection) {
         currentDirection = getDirection();
@@ -23,11 +18,9 @@ void TA_Controller::update() {
 }
 
 void TA_Controller::draw() {
-#ifdef __ANDROID__
     if(isTouchscreen()) {
         onscreen.draw();
     }
-#endif
 }
 
 TA_Point TA_Controller::getDirectionVector() {
@@ -69,6 +62,6 @@ bool TA_Controller::isTouchscreen() {
 #ifdef __ANDROID__
     return !(TA::gamepad::connected() && TA::gamepad::oncePressed());
 #else
-    return false;
+    return TA::touchscreen::isMouseActive();
 #endif
 }
